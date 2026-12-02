@@ -60,7 +60,7 @@ function withPageMeta(res: Response, url: URL): Response {
   const enUrl = `${url.origin}${bare === '/' ? '/' : bare}`;
   const arUrl = `${url.origin}/ar${bare === '/' ? '' : bare}`;
   const pageUrl = `${url.origin}${url.pathname}`;
-  const image = `${url.origin}/og.png?v=3`; // bump the number when the picture changes so WhatsApp and others fetch it again
+  const image = `${url.origin}/og.png?v=4`; // bump the number when the picture changes so WhatsApp and others fetch it again
   const content = (value: string) => ({
     element(e: { setAttribute(n: string, v: string): void }) {
       e.setAttribute('content', value);
