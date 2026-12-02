@@ -51,6 +51,8 @@ const DARK = new Set(['tradespilot']);
 // Photos with a plain white backdrop: multiply onto a soft grey card
 const WHITE_BG = new Set(['neoshe', 'lidya']);
 const PHOTO = new Set(['eotra-menu', 'ibosh', 'jamjoom-online']);
+// These cover pictures already contain their logo, so the card must not add a second one on top
+const LOGO_IN_IMAGE = new Set(['neoshe']);
 
 export function ProductCover({
   product,
@@ -96,6 +98,7 @@ export function ProductCover({
       )}
 
       {/* Logo, top-center inside the image (no card behind it) */}
+      {!LOGO_IN_IMAGE.has(product.id) && (
       <div className="absolute inset-x-0 top-0 flex items-start justify-center p-5 pointer-events-none">
         <div
           className={`flex items-center pt-2 ${
@@ -113,6 +116,7 @@ export function ProductCover({
           )}
         </div>
       </div>
+      )}
 
       {children}
     </div>
